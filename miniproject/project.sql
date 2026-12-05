@@ -1,4 +1,4 @@
-DROP TABLE IF EXISTS articles;
+-- источник: adilet.zan.kz (Трудовой кодекс Республики Казахстан от 23 ноября 2015 года № 414DROP TABLE IF EXISTS articles;
 DROP TABLE IF EXISTS chapters;
 
 CREATE TABLE chapters (
