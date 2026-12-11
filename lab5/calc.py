@@ -26,3 +26,32 @@ print(fine(65, 60))
 print(fine(75, 60))
 print(fine(90, 60))
 
+def contract(pages, urgent):
+    price = pages * 5000
+    if urgent == "да":
+        return price * 1.5
+    return price
+
+print("1 госпошлина, 2 консультация, 3 штраф за скорость, 4 составление договора")
+
+try:
+    choice = int(input("Что считаем? "))
+    if choice == 1:
+        amount = int(input("Сумма иска: "))
+        print("Госпошлина:", fee(amount))
+    elif choice == 2:
+        hours = int(input("Часы консультации: "))
+        client = input("Тип клиента (студент/компания): ")
+        print("Стоимость консультации:", consult(hours, client))
+    elif choice == 3:
+        speed = int(input("Скорость: "))
+        limit = int(input("Ограничение: "))
+        print("Штраф:", fine(speed, limit))
+    elif choice == 4:
+        pages = int(input("Количество страниц: "))
+        urgent = input("Срочно (да/нет): ")
+        print("Стоимость договора:", contract(pages, urgent))
+    else:
+        print("Нет такого пункта")
+except ValueError:
+    print("Нужно ввести число")
